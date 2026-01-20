@@ -1,0 +1,59 @@
+import { useState, useEffect, useRef } from 'react';
+import LoadingIntro from './components/LoadingIntro';
+import LandingSection from './components/LandingSection';
+
+function App() {
+  const [showIntro, setShowIntro] = useState(true);
+  const autoScrollTimerRef = useRef<number | null>(null);
+  const hasScrolledRef = useRef(false);
+
+  const handleIntroComplete = () => {
+    setShowIntro(false);
+
+    // Start auto-scroll timer after intro completes
+    autoScrollTimerRef.current = setTimeout(() => {
+      if (!hasScrolledRef.current) {
+        // Auto-scroll to landing section
+        window.scrollTo({
+          top: window.innerHeight,
+          behavior: 'smooth'
+        });
+      }
+    }, 10000); // 10 seconds
+  };
+
+  useEffect(() => {
+    if (showIntro) return;
+
+    const handleScroll = () => {
+      hasScrolledRef.current = true;
+      // Clear the auto-scroll timer if user scrolls
+      if (autoScrollTimerRef.current) {
+        clearTimeout(autoScrollTimerRef.current);
+        autoScrollTimerRef.current = null;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('wheel', handleScroll);
+    window.addEventListener('touchmove', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleScroll);
+      window.removeEventListener('touchmove', handleScroll);
+      if (autoScrollTimerRef.current) {
+        clearTimeout(autoScrollTimerRef.current);
+      }
+    };
+  }, [showIntro]);
+
+  return (
+    <div className="relative">
+      {showIntro && <LoadingIntro onComplete={handleIntroComplete} />}
+      {!showIntro && <LandingSection />}
+    </div>
+  );
+}
+
+export default App;
