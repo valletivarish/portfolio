@@ -6,11 +6,11 @@ interface LoadingIntroProps {
 }
 
 const textSequence = [
-    "Initializing architecture...",
-    "Loading scalable services...",
-    "Optimizing JVM workflows...",
-    "Java Developer online.",
-    "Scroll to access system"
+    "Designing reliable systems.",
+    "Building scalable backends.",
+    "Turning complexity into clarity.",
+    "Java Developer.",
+    "Scroll to begin"
 ];
 
 const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
@@ -139,7 +139,7 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
                             initial={{ opacity: 0.7 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.15, ease: 'easeInOut' }}
-                            className="text-2xl md:text-3xl lg:text-4xl font-mono font-light text-[#d4d4d4] tracking-[0.15em] select-none"
+                            className="text-2xl md:text-3xl lg:text-4xl font-mono font-light text-[#d4d4d4] tracking-[0.15em] select-none text-center"
                             style={{
                                 textShadow: '0 0 1px rgba(212, 212, 212, 0.3)',
                             }}
