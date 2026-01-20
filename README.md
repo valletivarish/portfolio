@@ -1,4 +1,4 @@
-# 🚀 Java Developer Portfolio
+# Java Developer Portfolio
 
 <div align="center">
 
@@ -15,18 +15,18 @@
 
 ---
 
-## ✨ Features
+## Features
 
-- 🎬 **Cinematic Loading Intro** - Smooth, sequential text animations with grain overlay
-- 🎨 **Premium Design** - Dark theme with modern typography and micro-animations
-- ⚡ **Performance Optimized** - Built with Vite for lightning-fast load times
-- 📱 **Fully Responsive** - Seamless experience across all devices
-- 🎯 **Auto-Scroll** - Intelligent 10-second auto-scroll after intro completion
-- 🔒 **Scroll Lock** - Prevents scrolling during the loading sequence
-- 🎭 **Framer Motion** - Buttery smooth animations and transitions
-- 📊 **GSAP ScrollTrigger** - Advanced scroll-based animations
+- **Cinematic Loading Intro** - Smooth, sequential text animations with grain overlay
+- **Premium Design** - Dark theme with modern typography and micro-animations
+- **Performance Optimized** - Built with Vite for lightning-fast load times
+- **Fully Responsive** - Seamless experience across all devices
+- **Auto-Scroll** - Intelligent 10-second auto-scroll after intro completion
+- **Scroll Lock** - Prevents scrolling during the loading sequence
+- **Framer Motion** - Buttery smooth animations and transitions
+- **GSAP ScrollTrigger** - Advanced scroll-based animations
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - **Framework:** React 18.3 with TypeScript
@@ -40,7 +40,7 @@
 - **Linting:** ESLint 9
 - **Type Checking:** TypeScript 5.6
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Node.js 18+ and npm installed
@@ -76,7 +76,7 @@ npm run build
 npm run preview
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 portfolio/
@@ -94,7 +94,7 @@ portfolio/
 └── vite.config.ts                 # Vite configuration
 ```
 
-## 🎨 Design Philosophy
+## Design Philosophy
 
 This portfolio embodies a **calm, confident, engineering-focused** aesthetic:
 
@@ -103,7 +103,7 @@ This portfolio embodies a **calm, confident, engineering-focused** aesthetic:
 - **Professional** - Enterprise-grade feel suitable for Java development showcase
 - **Modern** - Cutting-edge web technologies and design patterns
 
-## 🎯 Key Components
+## Key Components
 
 ### LoadingIntro
 Sequential text animation with:
@@ -124,7 +124,7 @@ Main content area featuring:
 - Cancels on user interaction
 - Smooth scroll behavior
 
-## 📝 Customization
+## Customization
 
 ### Update Text Sequence
 Edit `src/components/LoadingIntro.tsx`:
@@ -144,7 +144,7 @@ Edit `tailwind.config.js` or use Tailwind utility classes directly in components
 - **Text display duration:** Change `1500` in LoadingIntro.tsx
 - **Auto-scroll delay:** Change `10000` in App.tsx
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Feel free to:
 1. Fork the repository
@@ -153,11 +153,7 @@ Contributions are welcome! Feel free to:
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 👨‍💻 Author
+## Author
 
 **Varish Valleti**
 - GitHub: [@valletivarish](https://github.com/valletivarish)
@@ -166,8 +162,8 @@ This project is open source and available under the [MIT License](LICENSE).
 
 <div align="center">
 
-**Built with ❤️ using React, TypeScript, and Tailwind CSS**
+**Built with care using React, TypeScript, and Tailwind CSS**
 
-⭐ Star this repo if you find it helpful!
+Star this repo if you find it helpful!
 
 </div>
