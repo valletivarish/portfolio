@@ -86,13 +86,13 @@ const AboutSection = () => {
             });
 
             // Create a master timeline
-            // pin: false means section scrolls naturally, animations scrub through
+            // Slower scrub for more dragged feel
             const masterTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: sectionRef.current,
-                    start: 'top 60%', // Start when section is 60% from top (entering viewport)
+                    start: 'top 50%',
                     end: 'bottom bottom',
-                    scrub: 1
+                    scrub: 2 // Higher value = more drag/smoothing
                 }
             });
 
@@ -183,7 +183,7 @@ const AboutSection = () => {
         <section
             ref={sectionRef}
             className="relative bg-[#0a0a0a]"
-            style={{ minHeight: '250vh' }}
+            style={{ minHeight: '400vh' }}
         >
             {/* Grain */}
             <div className="grain-overlay" />
