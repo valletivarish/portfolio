@@ -2,8 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import LoadingIntro from './components/LoadingIntro';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
+import ExperienceSection from './components/ExperienceSection';
 
-const SKIP_INTRO = false; // Toggle this to true to skip the loading animation during development
+const SKIP_INTRO = true; // Toggle this to true to skip the loading animation during development
 
 function App() {
   const [showIntro, setShowIntro] = useState(!SKIP_INTRO);
@@ -64,6 +65,7 @@ function App() {
         <>
           <HeroSection />
           <AboutSection />
+          <ExperienceSection />
         </>
       )}
     </div>
