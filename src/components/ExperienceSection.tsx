@@ -46,19 +46,27 @@ const ExperienceSection = () => {
         if (!sectionRef.current) return;
 
         const ctx = gsap.context(() => {
-            // Header fade in animation
+            // Header fade in animation - hard/instant
             gsap.set(headerRef.current, { opacity: 0, y: 50 });
 
-            gsap.to(headerRef.current, {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: headerRef.current,
-                    start: 'top 85%',
-                    end: 'top 55%',
-                    scrub: 1
+            ScrollTrigger.create({
+                trigger: headerRef.current,
+                start: 'top 80%',
+                onEnter: () => {
+                    gsap.to(headerRef.current, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.4,
+                        ease: 'power2.out'
+                    });
+                },
+                onLeaveBack: () => {
+                    gsap.to(headerRef.current, {
+                        opacity: 0,
+                        y: 60,
+                        duration: 0.3,
+                        ease: 'power2.in'
+                    });
                 }
             });
 
