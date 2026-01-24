@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Simplified Architectural SV Logo for clarity at all sizes -->
+  <!-- Red Crimson color #a83232 -->
+  
+  <!-- Outer Frame (V-shape) -->
+  <path d="M4 10L16 26L28 10" stroke="#a83232" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Inner Segment (S-shape slabs) -->
+  <path d="M10 6H22L12 16H24" stroke="#a83232" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Vertical Support (Architectural detail) -->
+  <path d="M16 26V18" stroke="#a83232" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+</svg>
