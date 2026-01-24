@@ -6,94 +6,244 @@ gsap.registerPlugin(ScrollTrigger);
 
 const HeroSection = () => {
     const sectionRef = useRef<HTMLElement>(null);
-    const nameRef = useRef<HTMLHeadingElement>(null);
+    const nameContainerRef = useRef<HTMLDivElement>(null);
+    const roleRef = useRef<HTMLParagraphElement>(null);
+    const taglineRef = useRef<HTMLParagraphElement>(null);
     const subtextRef = useRef<HTMLParagraphElement>(null);
     const ctaRef = useRef<HTMLAnchorElement>(null);
     const servicesRef = useRef<HTMLDivElement>(null);
+    const scrollHintRef = useRef<HTMLDivElement>(null);
+    const gridOverlayRef = useRef<HTMLDivElement>(null);
+    const baselineRef = useRef<HTMLDivElement>(null);
+
+    // Construction state tracked for potential future use
+
+    // Name split into characters for construction effect
+    const firstName = "VARISH";
+    const lastName = "VALLETI";
 
     useEffect(() => {
-        if (!sectionRef.current || !nameRef.current || !subtextRef.current || !ctaRef.current) return;
+        if (!sectionRef.current || !nameContainerRef.current) return;
 
         const ctx = gsap.context(() => {
-            // Initial fade-in animation
-            gsap.set([nameRef.current, subtextRef.current, servicesRef.current], {
-                opacity: 0,
-                y: 40
-            });
-            // CTA gets smaller offset for snappier feel
-            gsap.set(ctaRef.current, {
+            const letterEls = nameContainerRef.current?.querySelectorAll('.letter');
+            const firstNameLetters = nameContainerRef.current?.querySelectorAll('.first-name .letter');
+            const lastNameLetters = nameContainerRef.current?.querySelectorAll('.last-name .letter');
+
+            // Initial state - structure forming
+            if (letterEls) {
+                gsap.set(letterEls, {
+                    opacity: 0,
+                    y: 8,
+                    x: () => (Math.random() - 0.5) * 4, // Micro imperfection
+                    rotateZ: () => (Math.random() - 0.5) * 1.5,
+                });
+            }
+
+            gsap.set([roleRef.current, taglineRef.current, subtextRef.current, servicesRef.current, scrollHintRef.current], {
                 opacity: 0,
                 y: 20
             });
-
-            const fadeInTimeline = gsap.timeline({
-                delay: 0.2
+            gsap.set(ctaRef.current, {
+                opacity: 0,
+                y: 12
             });
 
-            fadeInTimeline
-                .to(nameRef.current, {
-                    opacity: 1,
-                    y: 0,
-                    duration: 1.4,
-                    ease: 'power3.out'
+            // Grid overlay - appears then fades (invisible structure cue)
+            gsap.set(gridOverlayRef.current, { opacity: 0 });
+            gsap.set(baselineRef.current, { opacity: 0, scaleX: 0 });
+
+            // === CONSTRUCTION SEQUENCE ===
+            const masterTimeline = gsap.timeline({
+                delay: 0.3
+            });
+
+            // Phase 1: Grid briefly appears (structure revealing)
+            masterTimeline
+                .to(gridOverlayRef.current, {
+                    opacity: 0.08,
+                    duration: 0.8,
+                    ease: 'power2.out'
                 })
-                .to(subtextRef.current, {
+                .to(baselineRef.current, {
+                    opacity: 0.15,
+                    scaleX: 1,
+                    duration: 0.6,
+                    ease: 'power2.out'
+                }, '-=0.5');
+
+            // Phase 2: Letters construct - first name
+            masterTimeline.add(() => {
+                if (firstNameLetters) {
+                    gsap.to(firstNameLetters, {
+                        opacity: 1,
+                        y: 0,
+                        x: 0,
+                        rotateZ: 0,
+                        duration: 0.6,
+                        ease: 'power3.out',
+                        stagger: {
+                            each: 0.04,
+                            from: 'start'
+                        }
+                    });
+                }
+            }, '-=0.2');
+
+            // Phase 3: Letters construct - last name (slight delay for hierarchy)
+            masterTimeline.add(() => {
+                if (lastNameLetters) {
+                    gsap.to(lastNameLetters, {
+                        opacity: 1,
+                        y: 0,
+                        x: 0,
+                        rotateZ: 0,
+                        duration: 0.6,
+                        ease: 'power3.out',
+                        stagger: {
+                            each: 0.035, // Slightly different timing (controlled imperfection)
+                            from: 'start'
+                        }
+                    });
+                }
+            }, '-=0.3');
+
+            // Phase 4: Grid fades as structure stabilizes
+            masterTimeline
+                .to(gridOverlayRef.current, {
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: 'power2.inOut'
+                }, '+=0.4')
+                .to(baselineRef.current, {
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power2.inOut'
+                }, '-=1');
+
+            // Phase 5: Role and tagline settle in sequentially
+            masterTimeline
+                .to(roleRef.current, {
                     opacity: 1,
                     y: 0,
-                    duration: 1.2,
+                    duration: 0.7,
                     ease: 'power3.out'
-                }, '-=1.2')
+                }, '-=0.8')
+                .to(taglineRef.current, {
+                    opacity: 0.65, // Slight opacity difference (controlled imperfection)
+                    y: 0,
+                    duration: 0.7,
+                    ease: 'power3.out'
+                }, '-=0.5');
+
+            // Phase 6: Secondary content
+            masterTimeline
+                .to(subtextRef.current, {
+                    opacity: 0.9, // Micro opacity variation
+                    y: 0,
+                    duration: 0.6,
+                    ease: 'power3.out'
+                }, '-=0.4')
                 .to(ctaRef.current, {
                     opacity: 1,
                     y: 0,
-                    duration: 0.5,
+                    duration: 0.45,
                     ease: 'power2.out'
-                }, '-=1.1')
+                }, '-=0.35')
                 .to(servicesRef.current, {
-                    opacity: 1,
+                    opacity: 0.95, // Micro variation
                     y: 0,
-                    duration: 0.8,
+                    duration: 0.55,
                     ease: 'power3.out'
-                }, '-=0.6');
+                }, '-=0.3');
 
-            // Scroll-based exit animation
+            // Phase 7: Scroll hint last
+            masterTimeline.to(scrollHintRef.current, {
+                opacity: 0.35,
+                y: 0,
+                duration: 0.5,
+                ease: 'power2.out'
+            }, '-=0.2');
+
+            // === SCROLL INTERACTION - Revealing Logic ===
             ScrollTrigger.create({
                 trigger: sectionRef.current,
                 start: 'top top',
                 end: 'bottom top',
-                scrub: 1.5,
+                scrub: 2.5, // Slower, more deliberate
                 onUpdate: (self) => {
                     const progress = self.progress;
 
-                    if (nameRef.current) {
-                        gsap.to(nameRef.current, {
-                            y: -progress * 120,
-                            opacity: 1 - progress * 0.6,
-                            duration: 0.1
+                    // Name: Letters exit with purpose, sequential feeling
+                    if (letterEls) {
+                        letterEls.forEach((letter, i) => {
+                            const offset = i * 0.008; // Staggered exit
+                            const letterProgress = Math.max(0, Math.min(1, (progress - offset) / (0.7 - offset)));
+
+                            gsap.to(letter, {
+                                y: -letterProgress * 80,
+                                opacity: 1 - letterProgress * 0.85,
+                                letterSpacing: `${-letterProgress * 0.02}em`,
+                                duration: 0.1
+                            });
                         });
                     }
 
+                    // Role: exits with deliberate delay
+                    if (roleRef.current) {
+                        const roleProgress = Math.max(0, (progress - 0.08) / 0.72);
+                        gsap.to(roleRef.current, {
+                            y: -roleProgress * 55,
+                            opacity: 1 - roleProgress * 0.92,
+                            duration: 0.12
+                        });
+                    }
+
+                    // Tagline: exits with more delay (hierarchy)
+                    if (taglineRef.current) {
+                        const taglineProgress = Math.max(0, (progress - 0.12) / 0.68);
+                        gsap.to(taglineRef.current, {
+                            y: -taglineProgress * 45,
+                            opacity: 0.65 - taglineProgress * 0.65,
+                            duration: 0.12
+                        });
+                    }
+
+                    // Subtext
                     if (subtextRef.current) {
+                        const subProgress = Math.max(0, (progress - 0.15) / 0.65);
                         gsap.to(subtextRef.current, {
-                            y: -progress * 80,
-                            opacity: 1 - progress * 0.8,
-                            duration: 0.1
+                            y: -subProgress * 50,
+                            opacity: 0.9 - subProgress * 0.9,
+                            duration: 0.12
                         });
                     }
 
+                    // CTA
                     if (ctaRef.current) {
+                        const ctaProgress = Math.max(0, (progress - 0.18) / 0.62);
                         gsap.to(ctaRef.current, {
-                            y: -progress * 60,
-                            opacity: 1 - progress * 0.9,
+                            y: -ctaProgress * 40,
+                            opacity: 1 - ctaProgress,
                             duration: 0.1
                         });
                     }
 
+                    // Services
                     if (servicesRef.current) {
+                        const servProgress = Math.max(0, (progress - 0.16) / 0.64);
                         gsap.to(servicesRef.current, {
-                            y: -progress * 60,
-                            opacity: 1 - progress * 0.9,
-                            duration: 0.1
+                            y: -servProgress * 45,
+                            opacity: 0.95 - servProgress * 0.95,
+                            duration: 0.12
+                        });
+                    }
+
+                    // Scroll hint - fades first
+                    if (scrollHintRef.current) {
+                        gsap.to(scrollHintRef.current, {
+                            opacity: Math.max(0, 0.35 - progress * 1.5),
+                            duration: 0.08
                         });
                     }
                 }
@@ -106,20 +256,42 @@ const HeroSection = () => {
     return (
         <section
             ref={sectionRef}
-            className="relative min-h-screen flex flex-col bg-[#0a0a0a]"
+            className="relative min-h-screen flex flex-col bg-[#0a0a0a] overflow-hidden"
         >
             {/* Grain texture overlay */}
             <div className="grain-overlay" />
 
-            {/* Top Navigation - matching reference exactly */}
+            {/* Invisible Structure Cue - Grid that appears briefly */}
+            <div
+                ref={gridOverlayRef}
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(to right, #505050 1px, transparent 1px),
+                        linear-gradient(to bottom, #505050 1px, transparent 1px)
+                    `,
+                    backgroundSize: '60px 60px',
+                    maskImage: 'radial-gradient(ellipse 70% 50% at 50% 45%, black, transparent)'
+                }}
+            />
+
+            {/* Baseline guide - appears during construction */}
+            <div
+                ref={baselineRef}
+                className="absolute left-[10%] right-[10%] top-[42%] h-px bg-[#404040] pointer-events-none origin-left"
+            />
+
+            {/* Vertical rhythm lines - subtle, always present */}
+            <div className="absolute left-[8%] md:left-[6%] top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#252525] to-transparent opacity-30 pointer-events-none" />
+            <div className="absolute right-[8%] md:right-[6%] top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#252525] to-transparent opacity-30 pointer-events-none" />
+
+            {/* Top Navigation */}
             <nav className="relative z-20 w-full px-8 md:px-12 lg:px-16 py-6 flex items-center justify-between">
-                {/* Logo/Name - left */}
                 <div className="text-sm font-semibold text-[#e5e5e5] tracking-tight flex items-center gap-2">
-                    <span className="text-base">✱</span>
+                    <span className="text-lg text-[#a83232]">✱</span>
                     <span>VARISH</span>
                 </div>
 
-                {/* Navigation Links - center */}
                 <div className="hidden md:flex items-center gap-10 text-sm text-[#a3a3a3]">
                     <a href="#services" className="hover:text-[#e5e5e5] transition-colors duration-300">
                         Services
@@ -132,31 +304,77 @@ const HeroSection = () => {
                     </a>
                 </div>
 
-                {/* Open to work indicator - right */}
                 <div className="flex items-center gap-2 text-sm text-[#e5e5e5]">
                     <span className="w-2 h-2 bg-[#22c55e] rounded-full animate-pulse" />
                     <span className="hidden sm:inline font-medium">Open to work</span>
                 </div>
             </nav>
 
-            {/* Hero Content - centered vertically like reference */}
+            {/* Hero Content */}
             <div className="relative z-10 flex-1 flex items-center justify-center w-full px-8 md:px-12 lg:px-16">
                 <div className="w-full max-w-[1600px] mx-auto">
-                    {/* Large Name Typography - centered horizontally like reference */}
-                    <h1
-                        ref={nameRef}
-                        className="text-[14vw] md:text-[12vw] lg:text-[10vw] xl:text-[9.5rem] font-bold leading-[0.9] tracking-[-0.03em] text-[#a83232] mb-12 md:mb-16 text-center"
-                        style={{
-                            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-                        }}
-                    >
-                        VARISH VALLETI
-                    </h1>
+                    {/* Name Block - System Constructing */}
+                    <div className="text-center mb-14 md:mb-18">
+                        {/* Main Name - Letters construct individually */}
+                        <div
+                            ref={nameContainerRef}
+                            className="mb-5 md:mb-7"
+                        >
+                            <div className="first-name inline-block">
+                                {firstName.split('').map((char, i) => (
+                                    <span
+                                        key={`first-${i}`}
+                                        className="letter inline-block text-[13vw] md:text-[11vw] lg:text-[9vw] xl:text-[8.5rem] font-bold leading-[0.95] tracking-[-0.03em] text-[#a83232]"
+                                        style={{
+                                            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                                        }}
+                                    >
+                                        {char}
+                                    </span>
+                                ))}
+                            </div>
+                            <span className="inline-block w-[3vw] md:w-[2.5vw] lg:w-[2vw]" /> {/* Space */}
+                            <div className="last-name inline-block">
+                                {lastName.split('').map((char, i) => (
+                                    <span
+                                        key={`last-${i}`}
+                                        className="letter inline-block text-[13vw] md:text-[11vw] lg:text-[9vw] xl:text-[8.5rem] font-bold leading-[0.95] tracking-[-0.03em] text-[#a83232]"
+                                        style={{
+                                            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                                        }}
+                                    >
+                                        {char}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
 
-                    {/* Content - centralized container with space between elements */}
+                        {/* Role */}
+                        <p
+                            ref={roleRef}
+                            className="text-xl md:text-2xl lg:text-3xl font-medium text-[#e5e5e5] tracking-wide mb-3"
+                            style={{
+                                fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                            }}
+                        >
+                            Backend Developer
+                        </p>
+
+                        {/* Tagline */}
+                        <p
+                            ref={taglineRef}
+                            className="text-base md:text-lg text-[#a3a3a3] font-light tracking-wide"
+                            style={{
+                                fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                            }}
+                        >
+                            Where logic meets elegance.
+                        </p>
+                    </div>
+
+                    {/* Content */}
                     <div className="max-w-5xl mx-auto">
-                        <div className="flex flex-col md:flex-row justify-between items-start gap-8 md:gap-12">
-                            {/* Left: Subtext and CTA */}
+                        <div className="flex flex-col md:flex-row justify-between items-start gap-10 md:gap-16">
                             <div className="flex-1 max-w-md">
                                 <p
                                     ref={subtextRef}
@@ -165,20 +383,20 @@ const HeroSection = () => {
                                         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
                                     }}
                                 >
-                                    Hey there! I'm a Java Backend Developer building scalable systems in the global marketplace.
+                                    Hey there! I'm a Java Backend Developer who loves turning complex problems
+                                    into elegant solutions. Currently building systems that scale globally.
                                 </p>
 
                                 <a
                                     ref={ctaRef}
                                     href="#contact"
-                                    className="inline-flex items-center gap-2 text-sm md:text-base text-[#e5e5e5] font-semibold hover:gap-3"
+                                    className="inline-flex items-center gap-2 text-sm md:text-base text-[#e5e5e5] font-semibold hover:gap-3 transition-[gap] duration-300"
                                 >
                                     // HIRE ME
                                     <span>→</span>
                                 </a>
                             </div>
 
-                            {/* Right: Services list */}
                             <div
                                 ref={servicesRef}
                                 className="flex flex-col gap-4 text-sm md:text-base"
@@ -193,15 +411,26 @@ const HeroSection = () => {
                 </div>
             </div>
 
-            {/* Subtle dotted pattern background decoration - mimicking reference */}
-            <div className="absolute inset-0 pointer-events-none opacity-[0.02]">
-                <div
-                    className="absolute top-1/4 left-1/2 w-[600px] h-[600px] -translate-x-1/2"
-                    style={{
-                        backgroundImage: 'radial-gradient(circle, #e5e5e5 1px, transparent 1px)',
-                        backgroundSize: '20px 20px'
-                    }}
-                />
+            {/* Scroll Indicator - Highly Visible */}
+            <div
+                ref={scrollHintRef}
+                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-4"
+            >
+                {/* Mouse icon */}
+                <div className="relative w-6 h-10 rounded-full border-2 border-[#e5e5e5] flex justify-center">
+                    {/* Animated scroll dot */}
+                    <div
+                        className="w-1 h-2 bg-[#e5e5e5] rounded-full mt-2"
+                        style={{
+                            animation: 'scrollDot 1.5s ease-in-out infinite'
+                        }}
+                    />
+                </div>
+
+                {/* Text label */}
+                <p className="text-sm text-[#e5e5e5] font-light tracking-[0.25em] uppercase">
+                    Scroll
+                </p>
             </div>
         </section>
     );
