@@ -1,11 +1,20 @@
 import { useState, useEffect, useRef } from 'react';
 import LoadingIntro from './components/LoadingIntro';
-import LandingSection from './components/LandingSection';
+import HeroSection from './components/HeroSection';
+import AboutSection from './components/AboutSection';
+
+const SKIP_INTRO = false; // Toggle this to true to skip the loading animation during development
 
 function App() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(!SKIP_INTRO);
   const autoScrollTimerRef = useRef<number | null>(null);
   const hasScrolledRef = useRef(false);
+
+  // Scroll to top on page load/refresh
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    window.history.scrollRestoration = 'manual';
+  }, []);
 
   const handleIntroComplete = () => {
     setShowIntro(false);
@@ -13,9 +22,9 @@ function App() {
     // Start auto-scroll timer after intro completes
     autoScrollTimerRef.current = setTimeout(() => {
       if (!hasScrolledRef.current) {
-        // Auto-scroll to landing section
+        // Auto-scroll to trigger hero animations
         window.scrollTo({
-          top: window.innerHeight,
+          top: 100,
           behavior: 'smooth'
         });
       }
@@ -51,7 +60,12 @@ function App() {
   return (
     <div className="relative">
       {showIntro && <LoadingIntro onComplete={handleIntroComplete} />}
-      {!showIntro && <LandingSection />}
+      {!showIntro && (
+        <>
+          <HeroSection />
+          <AboutSection />
+        </>
+      )}
     </div>
   );
 }
