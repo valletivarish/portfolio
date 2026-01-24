@@ -118,7 +118,7 @@ const HeroSection = () => {
                     trigger: sectionRef.current,
                     start: 'top top',
                     end: 'bottom top',
-                    scrub: 0.8
+                    scrub: 2 // Higher value = more drag/smoothing
                 }
             });
 
@@ -204,7 +204,7 @@ const HeroSection = () => {
                 className="relative z-20 w-full px-8 md:px-12 lg:px-16 py-6 flex items-center justify-between"
             >
                 <div className="text-sm font-semibold text-[#e5e5e5] tracking-tight flex items-center gap-2">
-                    <span className="text-lg text-[#a83232]">✱</span>
+                    <img src="/logo.svg" alt="Logo" className="w-6 h-6 object-contain" />
                     <span>VARISH</span>
                 </div>
 
