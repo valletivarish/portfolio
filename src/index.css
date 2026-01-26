@@ -11,12 +11,40 @@
 
   html {
     @apply scroll-smooth;
+    scroll-behavior: smooth;
   }
 
   body {
     @apply m-0 p-0 font-sans antialiased;
-    @apply bg-black text-white;
+    @apply bg-[#0a0a0a] text-white;
     @apply overflow-x-hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Consistent selection color */
+  ::selection {
+    background: rgba(168, 50, 50, 0.3);
+    color: #e5e5e5;
+  }
+
+  /* Smooth scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #252525;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #353535;
   }
 }
 
@@ -128,4 +156,56 @@
   100% {
     transform: rotate(360deg);
   }
+}
+
+/* Grain animation for subtle movement */
+@keyframes grain {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -10%);
+  }
+  20% {
+    transform: translate(-15%, 5%);
+  }
+  30% {
+    transform: translate(7%, -25%);
+  }
+  40% {
+    transform: translate(-5%, 25%);
+  }
+  50% {
+    transform: translate(-15%, 10%);
+  }
+  60% {
+    transform: translate(15%, 0%);
+  }
+  70% {
+    transform: translate(0%, 15%);
+  }
+  80% {
+    transform: translate(3%, 35%);
+  }
+  90% {
+    transform: translate(-10%, 10%);
+  }
+}
+
+/* Section transition smoothness */
+section {
+  will-change: transform;
+}
+
+/* Link and interactive element transitions */
+a, button {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 1px solid rgba(168, 50, 50, 0.5);
+  outline-offset: 2px;
 }

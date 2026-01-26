@@ -3,6 +3,9 @@ import LoadingIntro from './components/LoadingIntro';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import ExperienceSection from './components/ExperienceSection';
+import ProjectsSection from './components/ProjectsSection';
+import SkillsSection from './components/SkillsSection';
+import ContactSection from './components/ContactSection';
 
 const SKIP_INTRO = true; // Toggle this to true to skip the loading animation during development
 
@@ -11,10 +14,24 @@ function App() {
   const autoScrollTimerRef = useRef<number | null>(null);
   const hasScrolledRef = useRef(false);
 
-  // Scroll to top on page load/refresh
+  // Scroll to top on page load/refresh - ensures hero section is visible
   useEffect(() => {
+    // Immediate scroll to top
     window.scrollTo(0, 0);
+
+    // Prevent browser from restoring scroll position
     window.history.scrollRestoration = 'manual';
+
+    // Handle page visibility change (for tab switches)
+    const handleBeforeUnload = () => {
+      window.scrollTo(0, 0);
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
   }, []);
 
   const handleIntroComplete = () => {
@@ -66,6 +83,9 @@ function App() {
           <HeroSection />
           <AboutSection />
           <ExperienceSection />
+          <ProjectsSection />
+          <SkillsSection />
+          <ContactSection />
         </>
       )}
     </div>
