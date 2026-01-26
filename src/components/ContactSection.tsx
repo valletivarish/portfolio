@@ -92,8 +92,8 @@ const ContactSection = () => {
                 link: command.link
             }]);
 
-            // Auto-open links after a brief delay
-            if (command.link && trimmedCmd !== 'resume') {
+            // Auto-open links after a brief delay (except email - just show the address)
+            if (command.link && trimmedCmd !== 'resume' && trimmedCmd !== 'email') {
                 setTimeout(() => {
                     window.open(command.link, '_blank', 'noopener,noreferrer');
                 }, 300);
@@ -128,10 +128,11 @@ const ContactSection = () => {
             gsap.set(terminalRef.current, { opacity: 0, y: 40 });
             gsap.set(promptRef.current, { opacity: 0 });
 
-            // Terminal fade in
+            // Terminal fade in - using 'once: false' to handle page refreshes
             ScrollTrigger.create({
                 trigger: sectionRef.current,
-                start: 'top 60%',
+                start: 'top 80%',
+                end: 'bottom 20%',
                 onEnter: () => {
                     const tl = gsap.timeline();
 
@@ -147,6 +148,19 @@ const ContactSection = () => {
                         duration: 0.4,
                         ease: 'power2.out'
                     }, 0.3);
+                },
+                onEnterBack: () => {
+                    gsap.to(terminalRef.current, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.4,
+                        ease: 'power2.out'
+                    });
+                    gsap.to(promptRef.current, {
+                        opacity: 1,
+                        duration: 0.3,
+                        ease: 'power2.out'
+                    });
                 },
                 onLeaveBack: () => {
                     gsap.to([terminalRef.current, promptRef.current], {
@@ -166,6 +180,11 @@ const ContactSection = () => {
                 ease: 'power1.inOut'
             });
 
+            // Refresh ScrollTrigger after a brief delay to handle late mounting
+            setTimeout(() => {
+                ScrollTrigger.refresh();
+            }, 100);
+
         }, sectionRef);
 
         return () => ctx.revert();
@@ -184,9 +203,6 @@ const ContactSection = () => {
             id="contact"
             className="relative bg-[#0a0a0a] min-h-screen flex items-center justify-center py-24 md:py-32"
         >
-            {/* Grain */}
-            <div className="grain-overlay" />
-
             <div className="relative w-full max-w-[800px] mx-auto px-6 md:px-12">
 
                 {/* Terminal Container */}
