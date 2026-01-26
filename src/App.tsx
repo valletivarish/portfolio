@@ -7,7 +7,7 @@ import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import ContactSection from './components/ContactSection';
 
-const SKIP_INTRO = true; // Toggle this to true to skip the loading animation during development
+const SKIP_INTRO = false; // Toggle this to true to skip the loading animation during development
 
 function App() {
   const [showIntro, setShowIntro] = useState(!SKIP_INTRO);
