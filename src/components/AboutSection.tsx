@@ -185,8 +185,7 @@ const AboutSection = () => {
             className="relative bg-[#0a0a0a]"
             style={{ minHeight: '400vh' }}
         >
-            {/* Grain */}
-            <div className="grain-overlay" />
+
 
             {/* Sticky viewport */}
             <div

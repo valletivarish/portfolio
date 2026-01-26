@@ -108,13 +108,12 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
 
     return (
         <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0a]"
             initial={{ opacity: 1 }}
             animate={{ opacity: shouldHide ? 0 : 1 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-            {/* Grain overlay */}
-            <div className="grain-overlay" />
+
 
             {/* Text animation container */}
             <div className="relative z-10 w-full max-w-4xl px-8">

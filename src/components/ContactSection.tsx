@@ -184,8 +184,7 @@ const ContactSection = () => {
             id="contact"
             className="relative bg-[#0a0a0a] min-h-screen flex items-center justify-center py-24 md:py-32"
         >
-            {/* Grain */}
-            <div className="grain-overlay" />
+
 
             <div className="relative w-full max-w-[800px] mx-auto px-6 md:px-12">
 

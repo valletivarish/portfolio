@@ -45,9 +45,8 @@ const LandingSection: React.FC = () => {
     }, []);
 
     return (
-        <div ref={sectionRef} className="min-h-screen bg-black relative overflow-hidden">
-            {/* Grain overlay */}
-            <div className="grain-overlay" />
+        <div ref={sectionRef} className="min-h-screen bg-[#0a0a0a] relative overflow-hidden">
+
 
             {/* Content */}
             <div className="relative z-10 container mx-auto px-6 py-20 flex flex-col justify-center min-h-screen">

@@ -196,8 +196,7 @@ const HeroSection = () => {
             ref={sectionRef}
             className="relative min-h-screen flex flex-col bg-[#0a0a0a] overflow-hidden"
         >
-            {/* Grain texture overlay */}
-            <div className="grain-overlay" />
+
 
             {/* Top Navigation */}
             <nav
