@@ -76,7 +76,9 @@ function App() {
   }, [showIntro]);
 
   return (
-    <div className="relative">
+    <div className="relative bg-[#0a0a0a]">
+      {/* Single global grain overlay */}
+      <div className="grain-overlay" />
       {showIntro && <LoadingIntro onComplete={handleIntroComplete} />}
       {!showIntro && (
         <>

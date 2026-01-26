@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -6,37 +6,52 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
     title: string;
-    problem: string;
-    architecture: string;
-    outcome: string;
+    period: string;
+    description: string;
+    highlights: string[];
     index: string;
+    techStack: string[];
+    links?: { github?: string; demo?: string };
 }
 
 const ProjectsSection = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const headerRef = useRef<HTMLDivElement>(null);
     const projectsRef = useRef<(HTMLDivElement | null)[]>([]);
-    const titlesRef = useRef<(HTMLHeadingElement | null)[]>([]);
-    const problemsRef = useRef<(HTMLParagraphElement | null)[]>([]);
-    const architecturesRef = useRef<(HTMLParagraphElement | null)[]>([]);
-    const outcomesRef = useRef<(HTMLParagraphElement | null)[]>([]);
-    const linesRef = useRef<(HTMLDivElement | null)[]>([]);
-    const flowLinesRef = useRef<(HTMLDivElement | null)[]>([]);
+    const progressRef = useRef<HTMLDivElement>(null);
+    const progressFillRef = useRef<HTMLDivElement>(null);
+    const [activeProject, setActiveProject] = useState<number>(0);
 
     const projects: Project[] = [
         {
             title: "Buyzaar",
-            problem: "Building a scalable e-commerce platform that handles concurrent transactions across distributed services.",
-            architecture: "Event-driven microservices with Kafka message queues, Redis caching layer, and isolated service boundaries.",
-            outcome: "Modular system supporting independent scaling and zero-downtime deployments.",
-            index: "01"
+            period: "May 2025 — Present",
+            description: "A modular e-commerce platform designed with microservices architecture, focused on scalability, performance, and secure payments.",
+            highlights: [
+                "Developing a production-grade e-commerce platform using Spring Boot, Microservices, MySQL, and MongoDB",
+                "Architecting independent services (User, Product, Order, Cart, Payment) ensuring modularity and service isolation",
+                "Optimizing performance by caching frequently accessed data using Redis",
+                "Integrating Apache Kafka for asynchronous communication between services"
+            ],
+            index: "01",
+            techStack: ["Spring Boot", "Microservices", "MySQL", "MongoDB", "Redis", "Kafka", "AWS LocalStack"]
         },
         {
             title: "Guardian Life Assurance",
-            problem: "Complex insurance workflows requiring strict data consistency and audit compliance.",
-            architecture: "Domain-driven design with CQRS pattern, role-based access control, and real-time analytics pipeline.",
-            outcome: "Reduced policy processing time with complete audit trail visibility.",
-            index: "02"
+            period: "Aug 2024 — Sep 2024",
+            description: "A complete insurance management system that automates policies, claims, and payments while offering role-based access and real-time analytics.",
+            highlights: [
+                "Built a full insurance management system using Spring Boot, React, MySQL, and Redis",
+                "Implemented role-based access control for Admins, Employees, Customers, and Agents",
+                "Automated workflows for claims, commissions, and policy handling to reduce manual intervention",
+                "Developed analytics dashboards to monitor financial and operational metrics"
+            ],
+            index: "02",
+            techStack: ["Spring Boot", "React", "MySQL", "Redis", "Spring Security", "JWT"],
+            links: {
+                github: "https://github.com/valletivarish",
+                demo: "#"
+            }
         }
     ];
 
@@ -44,17 +59,28 @@ const ProjectsSection = () => {
         if (!sectionRef.current) return;
 
         const ctx = gsap.context(() => {
-            // Header animation
+            // Set initial states
             gsap.set(headerRef.current, { opacity: 0, y: 40 });
 
+            projectsRef.current.forEach((project) => {
+                if (project) {
+                    gsap.set(project, { opacity: 0, y: 80, scale: 0.95 });
+                }
+            });
+
+            if (progressFillRef.current) {
+                gsap.set(progressFillRef.current, { scaleY: 0 });
+            }
+
+            // Header animation on enter
             ScrollTrigger.create({
-                trigger: headerRef.current,
-                start: 'top 85%',
+                trigger: sectionRef.current,
+                start: 'top 80%',
                 onEnter: () => {
                     gsap.to(headerRef.current, {
                         opacity: 1,
                         y: 0,
-                        duration: 0.5,
+                        duration: 0.6,
                         ease: 'power2.out'
                     });
                 },
@@ -68,108 +94,61 @@ const ProjectsSection = () => {
                 }
             });
 
-            // Each project animation - trigger-based for "hard" feel
+            // Create scrub-based timeline for projects
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: 'top 30%',
+                    end: 'bottom 70%',
+                    scrub: 1.5,
+                    onUpdate: (self) => {
+                        const progress = self.progress;
+                        const numProjects = projects.length;
+                        const newIndex = Math.min(
+                            Math.floor(progress * numProjects),
+                            numProjects - 1
+                        );
+                        setActiveProject(newIndex);
+
+                        // Update progress bar
+                        if (progressFillRef.current) {
+                            gsap.to(progressFillRef.current, {
+                                scaleY: progress,
+                                duration: 0.1,
+                                ease: 'none'
+                            });
+                        }
+                    }
+                }
+            });
+
+            const segmentDuration = 1 / projects.length;
+
             projects.forEach((_, index) => {
                 const project = projectsRef.current[index];
-                const title = titlesRef.current[index];
-                const problem = problemsRef.current[index];
-                const architecture = architecturesRef.current[index];
-                const outcome = outcomesRef.current[index];
-                const line = linesRef.current[index];
-                const flowLine = flowLinesRef.current[index];
+                if (!project) return;
 
-                if (!project || !title) return;
+                const segmentStart = index * segmentDuration;
 
-                const isEven = index % 2 === 0;
+                // Enter animation
+                tl.to(project, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: segmentDuration * 0.4,
+                    ease: 'power2.out'
+                }, segmentStart);
 
-                // Initial states
-                gsap.set(title, { opacity: 0, y: 30 });
-                gsap.set(problem, { opacity: 0, x: isEven ? -40 : 40 });
-                gsap.set(architecture, { opacity: 0, x: isEven ? 40 : -40 });
-                gsap.set(outcome, { opacity: 0, x: isEven ? -40 : 40 });
-                gsap.set(line, { scaleX: 0, transformOrigin: isEven ? 'left' : 'right' });
-                gsap.set(flowLine, { scaleY: 0, transformOrigin: 'top' });
-
-                // Trigger-based enter animation
-                ScrollTrigger.create({
-                    trigger: project,
-                    start: 'top 75%',
-                    onEnter: () => {
-                        const tl = gsap.timeline();
-
-                        // Title fades in first
-                        tl.to(title, {
-                            opacity: 1,
-                            y: 0,
-                            duration: 0.4,
-                            ease: 'power2.out'
-                        }, 0);
-
-                        // Line draws
-                        tl.to(line, {
-                            scaleX: 1,
-                            duration: 0.3,
-                            ease: 'power2.out'
-                        }, 0.1);
-
-                        // Flow line animates
-                        tl.to(flowLine, {
-                            scaleY: 1,
-                            duration: 0.5,
-                            ease: 'power2.out'
-                        }, 0.15);
-
-                        // Problem slides in
-                        tl.to(problem, {
-                            opacity: 1,
-                            x: 0,
-                            duration: 0.4,
-                            ease: 'power2.out'
-                        }, 0.2);
-
-                        // Architecture slides in from opposite side
-                        tl.to(architecture, {
-                            opacity: 1,
-                            x: 0,
-                            duration: 0.4,
-                            ease: 'power2.out'
-                        }, 0.35);
-
-                        // Outcome slides in
-                        tl.to(outcome, {
-                            opacity: 1,
-                            x: 0,
-                            duration: 0.4,
-                            ease: 'power2.out'
-                        }, 0.5);
-                    },
-                    onLeaveBack: () => {
-                        const tl = gsap.timeline();
-
-                        tl.to([title, problem, architecture, outcome], {
-                            opacity: 0,
-                            duration: 0.3,
-                            ease: 'power2.in'
-                        }, 0);
-
-                        tl.to(title, { y: 30 }, 0);
-                        tl.to(problem, { x: isEven ? -40 : 40 }, 0);
-                        tl.to(architecture, { x: isEven ? 40 : -40 }, 0);
-                        tl.to(outcome, { x: isEven ? -40 : 40 }, 0);
-
-                        tl.to(line, {
-                            scaleX: 0,
-                            duration: 0.2,
-                            ease: 'power2.in'
-                        }, 0);
-
-                        tl.to(flowLine, {
-                            scaleY: 0,
-                            duration: 0.2,
-                            ease: 'power2.in'
-                        }, 0);
-                    }
-                });
+                // Exit animation (except last)
+                if (index < projects.length - 1) {
+                    tl.to(project, {
+                        opacity: 0.3,
+                        y: -40,
+                        scale: 0.98,
+                        duration: segmentDuration * 0.3,
+                        ease: 'power1.in'
+                    }, segmentStart + segmentDuration * 0.7);
+                }
             });
 
         }, sectionRef);
@@ -182,28 +161,20 @@ const ProjectsSection = () => {
             ref={sectionRef}
             id="projects"
             className="relative bg-[#0a0a0a] py-24 md:py-32"
+            style={{ minHeight: '150vh' }}
         >
-            {/* Grain */}
-            <div className="grain-overlay" />
-
-            <div className="relative w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
+            <div className="relative w-full max-w-[1200px] mx-auto px-6 md:px-12 lg:px-16">
 
                 {/* Section Header */}
-                <div ref={headerRef} className="mb-24 md:mb-32">
+                <div ref={headerRef} className="mb-16 md:mb-24">
                     <div className="flex items-center gap-4 mb-4">
-                        <div
-                            className="h-px w-8"
-                            style={{ background: '#a83232' }}
-                        />
-                        <p
-                            className="text-[10px] uppercase tracking-[0.3em]"
-                            style={{ color: '#a83232' }}
-                        >
+                        <div className="h-px w-8" style={{ background: '#a83232' }} />
+                        <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: '#a83232' }}>
                             Case Studies
                         </p>
                     </div>
                     <h2
-                        className="text-4xl md:text-5xl lg:text-6xl font-light tracking-[-0.03em]"
+                        className="text-4xl md:text-5xl lg:text-6xl font-light tracking-[-0.03em] mb-4"
                         style={{
                             color: '#e5e5e5',
                             fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
@@ -211,61 +182,108 @@ const ProjectsSection = () => {
                     >
                         Projects
                     </h2>
+                    <p
+                        className="text-base md:text-lg max-w-xl"
+                        style={{
+                            color: '#505050',
+                            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                            fontWeight: 300
+                        }}
+                    >
+                        Real-world applications built with scalability and performance in mind.
+                    </p>
+                </div>
+
+                {/* Progress indicator */}
+                <div
+                    ref={progressRef}
+                    className="fixed top-1/2 right-8 -translate-y-1/2 z-20 hidden lg:flex flex-col items-center gap-4"
+                    style={{ opacity: 0.6 }}
+                >
+                    {/* Progress dots */}
+                    <div className="flex flex-col gap-3">
+                        {projects.map((_, i) => (
+                            <div
+                                key={i}
+                                className="w-2 h-2 rounded-full transition-all duration-300"
+                                style={{
+                                    background: i === activeProject ? '#a83232' : '#252525',
+                                    transform: i === activeProject ? 'scale(1.3)' : 'scale(1)',
+                                    boxShadow: i === activeProject ? '0 0 10px rgba(168, 50, 50, 0.5)' : 'none'
+                                }}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Progress line */}
+                    <div
+                        className="w-px h-16 relative overflow-hidden"
+                        style={{ background: '#1a1a1a' }}
+                    >
+                        <div
+                            ref={progressFillRef}
+                            className="absolute top-0 left-0 w-full h-full origin-top"
+                            style={{ background: '#a83232' }}
+                        />
+                    </div>
+
+                    {/* Counter */}
+                    <div className="text-[10px] tracking-wider" style={{ color: '#404040' }}>
+                        <span style={{ color: '#a83232' }}>{String(activeProject + 1).padStart(2, '0')}</span>
+                        <span className="mx-1">/</span>
+                        <span>{String(projects.length).padStart(2, '0')}</span>
+                    </div>
                 </div>
 
                 {/* Projects */}
-                <div className="space-y-32 md:space-y-48">
-                    {projects.map((project, index) => {
-                        const isEven = index % 2 === 0;
-
-                        return (
+                <div className="space-y-12">
+                    {projects.map((project, index) => (
+                        <div
+                            key={index}
+                            ref={(el) => { projectsRef.current[index] = el; }}
+                            className="relative"
+                        >
+                            {/* Project Card */}
                             <div
-                                key={index}
-                                ref={(el) => { projectsRef.current[index] = el; }}
-                                className="relative min-h-[60vh] flex flex-col justify-center"
+                                className="relative overflow-hidden rounded-sm transition-all duration-500"
+                                style={{
+                                    background: activeProject === index
+                                        ? 'linear-gradient(135deg, rgba(168, 50, 50, 0.08) 0%, rgba(10, 10, 10, 0.95) 50%)'
+                                        : 'linear-gradient(135deg, rgba(20, 20, 20, 0.6) 0%, rgba(10, 10, 10, 0.95) 100%)',
+                                    border: `1px solid ${activeProject === index ? 'rgba(168, 50, 50, 0.3)' : 'rgba(40, 40, 40, 0.5)'}`,
+                                    transform: activeProject === index ? 'scale(1)' : 'scale(0.98)'
+                                }}
                             >
-                                {/* Flow line - vertical structural element */}
+                                {/* Index Badge */}
                                 <div
-                                    ref={(el) => { flowLinesRef.current[index] = el; }}
-                                    className="absolute top-0 h-full w-px"
+                                    className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full transition-all duration-300"
                                     style={{
-                                        left: isEven ? '10%' : 'auto',
-                                        right: isEven ? 'auto' : '10%',
-                                        background: 'linear-gradient(180deg, transparent 0%, #a8323230 20%, #a8323230 80%, transparent 100%)'
-                                    }}
-                                />
-
-                                {/* Project index */}
-                                <div
-                                    className="absolute top-0"
-                                    style={{
-                                        left: isEven ? '10%' : 'auto',
-                                        right: isEven ? 'auto' : '10%',
-                                        transform: isEven ? 'translateX(-50%)' : 'translateX(50%)'
+                                        background: activeProject === index ? 'rgba(168, 50, 50, 0.15)' : 'rgba(30, 30, 30, 0.8)',
+                                        border: `1px solid ${activeProject === index ? 'rgba(168, 50, 50, 0.4)' : 'rgba(50, 50, 50, 0.5)'}`
                                     }}
                                 >
                                     <span
-                                        className="text-[10px] tracking-[0.2em]"
-                                        style={{ color: '#303030' }}
+                                        className="text-xs font-mono tracking-wider"
+                                        style={{ color: activeProject === index ? '#a83232' : '#505050' }}
                                     >
                                         {project.index}
                                     </span>
                                 </div>
 
-                                {/* Content container */}
-                                <div
-                                    className="relative"
-                                    style={{
-                                        marginLeft: isEven ? '15%' : '10%',
-                                        marginRight: isEven ? '10%' : '15%'
-                                    }}
-                                >
+                                <div className="p-8 md:p-10">
+                                    {/* Period */}
+                                    <p
+                                        className="text-[11px] uppercase tracking-[0.2em] mb-4"
+                                        style={{ color: '#505050' }}
+                                    >
+                                        {project.period}
+                                    </p>
+
                                     {/* Title */}
                                     <h3
-                                        ref={(el) => { titlesRef.current[index] = el; }}
-                                        className="text-4xl md:text-5xl lg:text-7xl font-light tracking-[-0.03em] mb-12 md:mb-16"
+                                        className="text-3xl md:text-4xl lg:text-5xl font-light tracking-[-0.02em] mb-4 transition-colors duration-300"
                                         style={{
-                                            color: '#e5e5e5',
+                                            color: activeProject === index ? '#ffffff' : '#e5e5e5',
                                             fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
                                             fontWeight: 200
                                         }}
@@ -273,122 +291,108 @@ const ProjectsSection = () => {
                                         {project.title}
                                     </h3>
 
-                                    {/* Horizontal structural line */}
-                                    <div
-                                        ref={(el) => { linesRef.current[index] = el; }}
-                                        className="h-px mb-12 md:mb-16"
+                                    {/* Description */}
+                                    <p
+                                        className="text-sm md:text-base leading-relaxed mb-6 max-w-3xl"
                                         style={{
-                                            width: '120px',
-                                            background: '#a83232',
-                                            marginLeft: isEven ? 0 : 'auto'
-                                        }}
-                                    />
-
-                                    {/* Problem statement */}
-                                    <div
-                                        className="mb-8 md:mb-10"
-                                        style={{ maxWidth: '600px', marginLeft: isEven ? 0 : 'auto' }}
-                                    >
-                                        <p
-                                            className="text-[10px] uppercase tracking-[0.25em] mb-3"
-                                            style={{ color: '#404040', textAlign: isEven ? 'left' : 'right' }}
-                                        >
-                                            Challenge
-                                        </p>
-                                        <p
-                                            ref={(el) => { problemsRef.current[index] = el; }}
-                                            className="text-base md:text-lg leading-[1.7]"
-                                            style={{
-                                                color: '#808080',
-                                                fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-                                                fontWeight: 300,
-                                                textAlign: isEven ? 'left' : 'right'
-                                            }}
-                                        >
-                                            {project.problem}
-                                        </p>
-                                    </div>
-
-                                    {/* Architecture statement */}
-                                    <div
-                                        className="mb-8 md:mb-10"
-                                        style={{ maxWidth: '600px', marginLeft: isEven ? 'auto' : 0 }}
-                                    >
-                                        <p
-                                            className="text-[10px] uppercase tracking-[0.25em] mb-3"
-                                            style={{ color: '#404040', textAlign: isEven ? 'right' : 'left' }}
-                                        >
-                                            Architecture
-                                        </p>
-                                        <p
-                                            ref={(el) => { architecturesRef.current[index] = el; }}
-                                            className="text-base md:text-lg leading-[1.7]"
-                                            style={{
-                                                color: '#909090',
-                                                fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-                                                fontWeight: 300,
-                                                textAlign: isEven ? 'right' : 'left'
-                                            }}
-                                        >
-                                            {project.architecture}
-                                        </p>
-                                    </div>
-
-                                    {/* Outcome statement */}
-                                    <div
-                                        style={{ maxWidth: '500px', marginLeft: isEven ? 0 : 'auto' }}
-                                    >
-                                        <p
-                                            className="text-[10px] uppercase tracking-[0.25em] mb-3"
-                                            style={{ color: '#404040', textAlign: isEven ? 'left' : 'right' }}
-                                        >
-                                            Outcome
-                                        </p>
-                                        <p
-                                            ref={(el) => { outcomesRef.current[index] = el; }}
-                                            className="text-sm md:text-base leading-[1.7]"
-                                            style={{
-                                                color: '#606060',
-                                                fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-                                                fontWeight: 300,
-                                                textAlign: isEven ? 'left' : 'right'
-                                            }}
-                                        >
-                                            {project.outcome}
-                                        </p>
-                                    </div>
-
-                                    {/* Decorative data flow nodes */}
-                                    <div
-                                        className="absolute"
-                                        style={{
-                                            top: '50%',
-                                            left: isEven ? '-5%' : 'auto',
-                                            right: isEven ? 'auto' : '-5%',
-                                            transform: 'translateY(-50%)'
+                                            color: '#707070',
+                                            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                                            fontWeight: 300
                                         }}
                                     >
-                                        <div className="flex flex-col gap-8">
-                                            {[...Array(3)].map((_, i) => (
-                                                <div
-                                                    key={i}
-                                                    className="w-1 h-1 rounded-full"
-                                                    style={{
-                                                        background: i === 1 ? '#a83232' : '#252525',
-                                                        opacity: i === 1 ? 0.6 : 0.3
-                                                    }}
-                                                />
-                                            ))}
+                                        {project.description}
+                                    </p>
+
+                                    {/* Tech Stack Pills */}
+                                    <div className="flex flex-wrap gap-2 mb-8">
+                                        {project.techStack.map((tech, i) => (
+                                            <span
+                                                key={i}
+                                                className="px-3 py-1 text-[11px] uppercase tracking-wider rounded-full transition-all duration-300"
+                                                style={{
+                                                    background: activeProject === index ? 'rgba(168, 50, 50, 0.1)' : 'rgba(30, 30, 30, 0.8)',
+                                                    border: `1px solid ${activeProject === index ? 'rgba(168, 50, 50, 0.3)' : 'rgba(50, 50, 50, 0.5)'}`,
+                                                    color: activeProject === index ? '#a83232' : '#606060'
+                                                }}
+                                            >
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </div>
+
+                                    {/* Highlights */}
+                                    <div className="mb-6">
+                                        <div className="flex items-center gap-2 mb-4">
+                                            <div
+                                                className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
+                                                style={{ background: activeProject === index ? '#a83232' : '#303030' }}
+                                            />
+                                            <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: '#505050' }}>
+                                                Key Features
+                                            </p>
                                         </div>
+                                        <ul className="space-y-2">
+                                            {project.highlights.map((highlight, i) => (
+                                                <li
+                                                    key={i}
+                                                    className="text-sm flex items-start gap-3"
+                                                    style={{
+                                                        color: '#606060',
+                                                        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                                                        fontWeight: 300
+                                                    }}
+                                                >
+                                                    <span
+                                                        className="mt-2 w-1 h-1 rounded-full flex-shrink-0 transition-colors duration-300"
+                                                        style={{ background: activeProject === index ? '#a83232' : '#404040' }}
+                                                    />
+                                                    {highlight}
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
+
+                                    {/* Links */}
+                                    {project.links && (
+                                        <div className="flex items-center gap-6 pt-4" style={{ borderTop: '1px solid rgba(40, 40, 40, 0.5)' }}>
+                                            {project.links.github && (
+                                                <a
+                                                    href={project.links.github}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-sm transition-colors duration-300 flex items-center gap-2"
+                                                    style={{ color: '#505050' }}
+                                                    onMouseEnter={(e) => e.currentTarget.style.color = '#a83232'}
+                                                    onMouseLeave={(e) => e.currentTarget.style.color = '#505050'}
+                                                >
+                                                    <span>GitHub</span>
+                                                    <span>→</span>
+                                                </a>
+                                            )}
+                                            {project.links.demo && project.links.demo !== '#' && (
+                                                <a
+                                                    href={project.links.demo}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-sm transition-colors duration-300 flex items-center gap-2"
+                                                    style={{ color: '#505050' }}
+                                                    onMouseEnter={(e) => e.currentTarget.style.color = '#a83232'}
+                                                    onMouseLeave={(e) => e.currentTarget.style.color = '#505050'}
+                                                >
+                                                    <span>Live Demo</span>
+                                                    <span>→</span>
+                                                </a>
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
-                        );
-                    })}
+                        </div>
+                    ))}
                 </div>
 
                 {/* Section end marker */}
-                <div className="flex justify-center mt-24 md:mt-32">
+                <div className="flex justify-center mt-16 md:mt-24">
                     <div className="flex items-center gap-4">
                         <div className="w-12 h-px" style={{ background: '#1a1a1a' }} />
                         <div
