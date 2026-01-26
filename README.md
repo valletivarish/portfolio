@@ -3,13 +3,10 @@
 <div align="center">
 
 ![Portfolio Banner](https://img.shields.io/badge/Portfolio-Live-A83232?style=for-the-badge)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/valletivarish/)
-[![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail)](mailto:varishvalleti52@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github)](https://github.com/valletivarish)
 
 **A high-fidelity, interactive portfolio showcasing backend expertise through cinematic front-end experiences.**
 
-[View Live Project](https://valletivarish.github.io/portfolio/) • [Explore Source Code](https://github.com/valletivarish/portfolio) • [Connect on LinkedIn](https://www.linkedin.com/in/valletivarish/)
+[View Live Project](https://valletivarish.github.io/portfolio/) • [Explore Source Code](https://github.com/valletivarish/portfolio)
 
 </div>
 
@@ -79,14 +76,6 @@ portfolio/
 │   ├── App.tsx                    # Global orchestration & grain logic
 │   └── index.css                  # Design tokens & noise filters
 ```
-
-## 🤝 Let's Connect
-
-I'm always open to discussing system architecture, backend optimization, or new opportunities.
-
-- **Email:** [varishvalleti52@gmail.com](mailto:varishvalleti52@gmail.com)
-- **LinkedIn:** [linkedin.com/in/valletivarish/](https://www.linkedin.com/in/valletivarish/)
-- **GitHub:** [github.com/valletivarish](https://github.com/valletivarish)
 
 ---
 
