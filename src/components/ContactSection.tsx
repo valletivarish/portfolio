@@ -27,20 +27,20 @@ const ContactSection = () => {
         {
             name: 'email',
             description: 'Get email address',
-            result: 'varishvalleti@gmail.com',
-            link: 'mailto:varishvalleti@gmail.com'
+            result: 'varishvalleti52@gmail.com',
+            link: 'mailto:varishvalleti52@gmail.com'
         },
         {
             name: 'github',
             description: 'View GitHub profile',
-            result: 'github.com/varish',
-            link: 'https://github.com/varish'
+            result: 'github.com/valletivarish',
+            link: 'https://github.com/valletivarish'
         },
         {
             name: 'linkedin',
             description: 'Connect on LinkedIn',
-            result: 'linkedin.com/in/varish-valleti',
-            link: 'https://linkedin.com/in/varish-valleti'
+            result: 'linkedin.com/in/valletivarish/',
+            link: 'https://www.linkedin.com/in/valletivarish/'
         },
         {
             name: 'resume',
